@@ -3,8 +3,14 @@
 
 SCHEMA_NAME=$1
 TABLE_NAME=$2
+#drop database if exists
+mariadb -u root -p'root' -e "DROP DATABASE IF EXISTS recover;"
+
 # Tạo database rỗng
-mariadb -u root -p'root' -e "CREATE DATABASE recover;"
+mariadb -u root -p'root' -e "CREATE DATABASE IF NOT EXISTS recover;"
+
+#drop table if exists
+mariadb -u root -p'root' -e "DROP TABLE IF EXISTS ${TABLE_NAME};"
 
 echo "Tạo bảng ${TABLE_NAME} từ file ${SCHEMA_NAME}/${TABLE_NAME}.sql"
 # Tạo bảng từ file ${TABLE_NAME}.sql
