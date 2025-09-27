@@ -1,0 +1,9 @@
+[mysqld]
+innodb_file_per_table = 1
+skip_ssl
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+bind-address = 0.0.0.0
+[mysql]
+# Cấu hình cho riêng công cụ client 'mysql' mặc định không dùng SSL
+skip-ssl

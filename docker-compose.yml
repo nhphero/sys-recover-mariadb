@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  db:
+    # QUAN TRỌNG: Sử dụng phiên bản MariaDB TƯƠNG THÍCH với dữ liệu của bạn.
+    # Ví dụ: 10.5, 10.6, 11.0.
+    image: mariadb:11.4.4
+
+    container_name: mariadb-recovered-container
+    restart: unless-stopped
+    # Biến môi trường này là bắt buộc, nhưng MariaDB sẽ sử dụng mật khẩu root
+    # đã có trong dữ liệu của bạn. Hãy đặt một mật khẩu bất kỳ ở đenây.
+    environment:
+      - MARIADB_ROOT_PASSWORD=root
+        # Tự động tạo database rỗng tên là 'recover'
+      - MARIADB_DATABASE=recover
+    ports:
+      # Ánh xạ cổng 3307 của máy bạn tới cổng 3306 của container để tránh xung đột
+      - "3307:3306"
+    command: [--skip-grant-tables]
+    volumes:
+      # Ánh xạ thư mục 'data' đã được chuẩn bị vào bên trong container.
+      # Đây là bước "phục hồi" chính.
+      - ./new:/var/lib/mysql
+      - ./schema:/home/schema
+      - ./backup:/home/backup
+      - ./recover_table.sh:/usr/local/bin/recover_table.sh
+      - ./conf.d:/etc/mysql/mariadb.conf.d/
+    # Thêm các tham số để đảm bảo server chạy ổn định

@@ -1,0 +1,20 @@
+CREATE TABLE `legal_entity_licenses` (
+                                         `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                                         `legal_entity_id` bigint(20) unsigned NOT NULL,
+                                         `line_id` int(11) DEFAULT NULL,
+                                         `license_type` varchar(255) DEFAULT NULL,
+                                         `license_number` varchar(255) DEFAULT NULL,
+                                         `issued_date` date DEFAULT NULL,
+                                         `issued_by` varchar(255) DEFAULT NULL,
+                                         `version` int(10) unsigned NOT NULL DEFAULT 1,
+                                         `files` text DEFAULT NULL,
+                                         `effective_from` date NOT NULL,
+                                         `effective_to` date DEFAULT NULL,
+                                         `status` int(11) NOT NULL DEFAULT 1,
+                                         `updated_by` bigint(20) unsigned DEFAULT NULL,
+                                         `created_by` bigint(20) unsigned DEFAULT NULL,
+                                         `deleted_at` timestamp NULL DEFAULT NULL,
+                                         `created_at` timestamp NULL DEFAULT NULL,
+                                         `updated_at` timestamp NULL DEFAULT NULL,
+                                         PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=539 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci

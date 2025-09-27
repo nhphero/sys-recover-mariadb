@@ -1,0 +1,22 @@
+CREATE TABLE `bpm_approval_stage` (
+                                      `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                                      `approval_id` int(11) NOT NULL,
+                                      `approval_template_stage_id` int(11) NOT NULL,
+                                      `name` varchar(255) DEFAULT NULL,
+                                      `status` varchar(255) NOT NULL DEFAULT 'pending',
+                                      `order` int(11) DEFAULT NULL,
+                                      `description` text DEFAULT NULL,
+                                      `approval_threshold` int(11) NOT NULL DEFAULT 1,
+                                      `reject_threshold` int(11) NOT NULL DEFAULT 1,
+                                      `sla_hours` int(11) NOT NULL DEFAULT 1,
+                                      `deadline` datetime DEFAULT NULL,
+                                      `auto_sla_status` varchar(255) DEFAULT NULL,
+                                      `auto_sla_at` datetime DEFAULT NULL,
+                                      `is_review` tinyint(4) NOT NULL DEFAULT 0,
+                                      `is_complete` tinyint(4) NOT NULL DEFAULT 0,
+                                      `step_at` datetime DEFAULT NULL,
+                                      `is_parallel_stage` tinyint(1) NOT NULL DEFAULT 0,
+                                      `department_id` tinyint(4) DEFAULT NULL,
+                                      `approve_via_email` tinyint(1) NOT NULL DEFAULT 0,
+                                      PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=564 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
